@@ -49,6 +49,14 @@ Public Instagram metadata verified on June 13, 2026:
 - Prime Health coaching is presented as educational and habit-based, not medical advice, diagnosis, or treatment.
 - Cookie-free Vercel Web Analytics records page views. The Hobby plan does not support custom events, so program interest is measured through the field stored with each lead.
 
+## Daily Scripture
+
+The home page cycles through 90 passages in `assets/scripture.js` using the calendar date in `Europe/Rome`. The same passage appears in all three languages on a given date. The site serves the quotations locally and links their attributions to the source editions.
+
+- Spanish: [Torres Amat at Fides Viva](https://fidesviva.org/es/biblia) and [Iter Fidei](https://iterfidei.com/es/biblia) for the selected Old Testament verses.
+- English: [Douay–Rheims American Edition of 1899, courtesy of eBible.org](https://ebible.org/engDRA/copyright.htm).
+- German: [Allioli–Arndt 1914, digitized by FJM / Vulgata.info](https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA), from the [Zefania XML text edition](https://sourceforge.net/projects/zefania-sharp/files/Bibles/GER/Allioli-Vulgata/).
+
 ## Lead Capture
 
 - The guide form collects name, email, phone number, optional program interest, and explicit contact consent.

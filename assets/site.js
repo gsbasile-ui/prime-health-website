@@ -16,6 +16,8 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const whatsappNumber = "393533233841";
   const calendlyUrl = "https://calendly.com/gstracuzzi1213/30min";
+  const scripture = window.PrimeHealthScripture;
+  const verseContent = document.querySelector("[data-verse-content]");
   let language = getStartingLanguage();
   let revealObserver;
 
@@ -131,6 +133,47 @@
     const menuToggle = document.querySelector("#menuToggle");
     if (menuToggle) menuToggle.setAttribute("aria-label", t("nav.open"));
     updateContactLinks();
+    renderDailyVerse();
+  }
+
+  const romeDate = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Rome", year: "numeric", month: "numeric", day: "numeric"
+  });
+
+  function renderDailyVerse() {
+    if (!scripture || !verseContent) return;
+    const parts = Object.fromEntries(romeDate.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+    const romeDay = Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000;
+    const count = scripture.passages.length;
+    const index = ((romeDay % count) + count) % count;
+    const renderKey = `${romeDay}/${language}`;
+    if (verseContent.dataset.renderKey === renderKey) return;
+
+    const { translations, reflection } = scripture.passages[index];
+    const { quote, reference, source } = translations[language];
+    const attribution = verseContent.querySelector("[data-verse-source]");
+    verseContent.querySelector("[data-verse-text]").textContent = quote;
+    attribution.textContent = `${reference} · ${scripture.editions[language]}`;
+    attribution.href = source;
+    verseContent.querySelector("[data-verse-reflection]").textContent = scripture.reflections[reflection][language];
+    verseContent.dataset.renderKey = renderKey;
+    verseContent.hidden = false;
+  }
+
+  function setupDailyVerse() {
+    if (!scripture || !verseContent) return;
+    // Rome's calendar day changes on a minute boundary, including during DST.
+    function scheduleNextMinute() {
+      window.setTimeout(() => {
+        renderDailyVerse();
+        scheduleNextMinute();
+      }, 60000 - Date.now() % 60000);
+    }
+    scheduleNextMinute();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) renderDailyVerse();
+    });
+    window.addEventListener("pageshow", renderDailyVerse);
   }
 
   function renderProgramPreviews() {
@@ -418,6 +461,7 @@
   renderHeader();
   renderFooter();
   renderDynamicContent();
+  setupDailyVerse();
   setupNavigation();
   setupImageMotion();
   setupScrollProgress();

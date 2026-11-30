@@ -1,0 +1,488 @@
+// Historical Catholic Bible translations. See README.md for source editions.
+window.PrimeHealthScripture = {
+  editions: {"es": "Torres Amat", "en": "Douay–Rheims 1899", "de": "Allioli–Arndt 1914 · FJM / Vulgata.info"},
+  reflections: [
+    {"es": "Elige el paso pequeño que puedes repetir aunque hoy te cueste.", "en": "Choose the small step you can repeat even if today feels hard.", "de": "Wähle einen kleinen Schritt, den du auch an einem schwierigen Tag wiederholen kannst."},
+    {"es": "Deja espacio para descansar en tu día, incluso si aún te queda algo por hacer.", "en": "Make room for rest today, even if something is still unfinished.", "de": "Plane heute Zeit für Ruhe ein, auch wenn noch etwas offen ist."},
+    {"es": "Antes de dormir, da gracias por un detalle del día que podrías haber pasado por alto.", "en": "Before bed, give thanks for one detail of the day you might have overlooked.", "de": "Danke vor dem Schlafengehen für eine Kleinigkeit, die du heute fast übersehen hättest."},
+    {"es": "Pon en oración lo que te preocupa y elige una tarea que sí puedas atender hoy.", "en": "Bring your worries to prayer and choose one task you can take care of today.", "de": "Bring deine Sorgen ins Gebet und wähle eine Aufgabe, die du heute angehen kannst."},
+    {"es": "Haz una pausa antes de decidir y pregúntate qué opción te acerca a tu propósito.", "en": "Pause before deciding and ask which choice brings you closer to your purpose.", "de": "Halte vor deiner Entscheidung kurz inne und frag dich, was dich deinem Ziel näherbringt."},
+    {"es": "Cuida hoy un compromiso pequeño que solo tú sabes que hiciste.", "en": "Keep one small promise today that only you know you made.", "de": "Halte heute ein kleines Versprechen, von dem nur du weißt."},
+    {"es": "Pide fuerza para dar el siguiente paso. Puedes empezar por lo que tienes a mano.", "en": "Ask for strength to take the next step. Start with what you have at hand.", "de": "Bitte um Kraft für den nächsten Schritt. Fang mit dem an, was dir gerade zur Verfügung steht."},
+    {"es": "Haz un momento de silencio en la parte más ocupada de tu día.", "en": "Make a quiet moment in the busiest part of your day.", "de": "Nimm dir mitten im geschäftigsten Teil des Tages einen Moment der Stille."},
+    {"es": "Pon en práctica una idea que ya conoces y que llevas tiempo dejando para después.", "en": "Put into practice one thing you already know and have been putting off.", "de": "Setze heute etwas um, das du längst weißt und schon eine Weile aufschiebst."},
+    {"es": "Practica la paciencia contigo y con una persona que hoy la necesite.", "en": "Practice patience with yourself and with one person who needs it today.", "de": "Hab heute Geduld mit dir und mit einem Menschen, der sie gerade braucht."},
+    {"es": "Vincula una oración breve a algo que ya haces a diario.", "en": "Pair a short prayer with something you already do every day.", "de": "Verbinde ein kurzes Gebet mit etwas, das du ohnehin jeden Tag tust."},
+    {"es": "Usa un poco de tu tiempo o energía para hacerle bien a alguien hoy.", "en": "Use a little of your time or energy to do someone good today.", "de": "Setze heute etwas Zeit oder Kraft ein, um jemandem etwas Gutes zu tun."},
+    {"es": "Revisa qué estás dejando entrar en tu mente y dale espacio a algo que te ayude a crecer.", "en": "Notice what you are taking in and make room for something that helps you grow.", "de": "Achte darauf, was du an dich heranlässt, und mache Platz für etwas, das dir beim Wachsen hilft."},
+    {"es": "Vuelve a una práctica de fe que te ayude a recordar por qué empezaste.", "en": "Return to a practice of faith that helps you remember why you began.", "de": "Kehre zu einer Glaubenspraxis zurück, die dich daran erinnert, warum du angefangen hast."},
+    {"es": "Escribe a alguien que pueda acompañarte en tu proceso o a quien tú puedas apoyar.", "en": "Reach out to someone who can walk with you or whom you can support.", "de": "Melde dich bei jemandem, der dich begleiten kann oder dem du selbst beistehen kannst."},
+    {"es": "Escucha hasta el final antes de responder, sobre todo en una conversación difícil.", "en": "Listen all the way through before replying, especially in a difficult conversation.", "de": "Höre bis zum Ende zu, bevor du antwortest, besonders in einem schwierigen Gespräch."},
+    {"es": "Reserva tiempo para una prioridad que siempre termina al final de tu lista.", "en": "Set aside time for a priority that always ends up at the bottom of your list.", "de": "Nimm dir Zeit für etwas Wichtiges, das auf deiner Liste sonst immer ganz unten steht."},
+    {"es": "Mira en qué gastaste tu tiempo ayer. ¿Qué te gustaría priorizar hoy?", "en": "Look at how you spent your time yesterday. What would you like to prioritize today?", "de": "Schau, wofür du gestern Zeit hattest. Was möchtest du heute in den Vordergrund stellen?"},
+    {"es": "Reconoce un límite real de hoy y pide la ayuda que necesitas para seguir.", "en": "Recognize a real limit today and ask for the help you need to continue.", "de": "Erkenne heute eine echte Grenze an und bitte um die Hilfe, die du zum Weitermachen brauchst."},
+    {"es": "Detente antes de comer y agradece el alimento que tienes delante.", "en": "Pause before eating and give thanks for the food in front of you.", "de": "Halte vor dem Essen inne und danke für das, was vor dir steht."},
+    {"es": "Prepara hoy lo que te facilitará cumplir un compromiso de mañana.", "en": "Set out what will make it easier to keep tomorrow's commitment.", "de": "Bereite heute vor, was es dir leichter macht, morgen eine Zusage einzuhalten."},
+    {"es": "Convierte tu gratitud por alguien en un gesto que esa persona pueda recibir hoy.", "en": "Turn your gratitude for someone into a gesture they can receive today.", "de": "Mach aus deiner Dankbarkeit für jemanden eine Geste, die heute bei der Person ankommt."},
+    {"es": "En una tensión de hoy, busca una forma concreta de aportar calma.", "en": "In a tense moment today, find one concrete way to bring calm.", "de": "Suche in einer angespannten Situation heute einen konkreten Weg, Ruhe hineinzubringen."},
+    {"es": "Identifica una decisión que puedas tomar con fe aunque aún tengas preguntas.", "en": "Identify one decision you can make in faith even while you still have questions.", "de": "Finde eine Entscheidung, die du im Vertrauen treffen kannst, auch wenn noch Fragen offen sind."},
+    {"es": "Recuerda qué merece tu esfuerzo y aparta un momento para trabajar en ello.", "en": "Remember what deserves your effort and set aside time to work on it.", "de": "Erinnere dich daran, was deiner Mühe wert ist, und nimm dir dafür Zeit."},
+    {"es": "Busca un lugar tranquilo y toma unos minutos a solas para orar.", "en": "Find a quiet place and take a few minutes alone to pray.", "de": "Suche dir einen ruhigen Ort und nimm dir ein paar Minuten zum Beten."},
+    {"es": "Pide consejo sobre una dificultad concreta que estás intentando resolver por tu cuenta.", "en": "Ask for advice about one specific difficulty you have been trying to solve on your own.", "de": "Bitte um Rat zu einer konkreten Schwierigkeit, die du bisher allein lösen wolltest."},
+    {"es": "Piensa en un resentimiento que puedas empezar a soltar y llévalo a la oración.", "en": "Think of one resentment you can begin to release and bring it to prayer.", "de": "Denke an einen Groll, den du langsam loslassen kannst, und bring ihn ins Gebet."},
+    {"es": "Nombra algo que ya tienes y que te basta para dar el paso de hoy.", "en": "Name something you already have that is enough to take today's step.", "de": "Nenne etwas, das du schon hast und das für den heutigen Schritt ausreicht."},
+    {"es": "Pide sabiduría para elegir bien cuando tengas que cambiar tu plan.", "en": "Ask for wisdom to choose well when you have to change your plan.", "de": "Bitte um Weisheit für eine gute Entscheidung, wenn du deinen Plan ändern musst."},
+  ],
+  passages: [
+    { id: "GAL.6.9", reflection: 0, translations: {
+      es: {"quote": "No nos cansemos pues de hacer bien, porque si perseveramos, a su tiempo recogeremos el fruto.", "reference": "Gálatas 6,9", "source": "https://fidesviva.org/es/biblia/galatas/6#v9"},
+      en: {"quote": "And in doing good, let us not fail. For in due time we shall reap, not failing.", "reference": "Galatians 6:9", "source": "https://ebible.org/engDRA/GAL06.htm#V9"},
+      de: {"quote": "Lasset uns also Gutes tun und nicht ermüden; denn zu seiner Zeit werden wir ernten, wenn wir nicht nachlassen.", "reference": "Galater 6,9", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.11.28", reflection: 1, translations: {
+      es: {"quote": "Venid a mí todos los que andáis agobiados con trabajos y cargas, que yo os aliviaré.", "reference": "Mateo 11,28", "source": "https://fidesviva.org/es/biblia/mateo/11#v28"},
+      en: {"quote": "Come to me, all you that labour, and are burdened, and I will refresh you.", "reference": "Matthew 11:28", "source": "https://ebible.org/engDRA/MAT11.htm#V28"},
+      de: {"quote": "Kommet zu mir alle, die ihr mühselig und beladen seid, und ich werde euch erquicken!", "reference": "Matthäus 11,28", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1TH.5.18", reflection: 2, translations: {
+      es: {"quote": "Dad gracias por todo al Señor, porque esto es lo que quiere Dios que hagáis todos en nombre de Jesucristo.", "reference": "1 Tesalonicenses 5,18", "source": "https://fidesviva.org/es/biblia/1-tesalonicenses/5#v18"},
+      en: {"quote": "In all things give thanks; for this is the will of God in Christ Jesus concerning you all.", "reference": "1 Thessalonians 5:18", "source": "https://ebible.org/engDRA/1TH05.htm#V18"},
+      de: {"quote": "Bei allem saget Dank; denn dies ist der Wille Gottes in Christus Jesus an euch alle.", "reference": "1 Thessalonicher 5,18", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.6.34", reflection: 3, translations: {
+      es: {"quote": "No andéis pues acongojados por el día de mañana; que el día de mañana harto cuidado traerá por sí: bástale ya a cada día su propio afán o tarea.", "reference": "Mateo 6,34", "source": "https://fidesviva.org/es/biblia/mateo/6#v34"},
+      en: {"quote": "Be not therefore solicitous for tomorrow; for the morrow will be solicitous for itself. Sufficient for the day is the evil thereof.", "reference": "Matthew 6:34", "source": "https://ebible.org/engDRA/MAT06.htm#V34"},
+      de: {"quote": "Mithin sorget nicht ängstlich für den morgigen Tag; denn der morgige Tag wird für sich selbst sorgen. Jedem Tage genügt seine Plage.", "reference": "Matthäus 6,34", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1CO.9.25", reflection: 4, translations: {
+      es: {"quote": "Ello es que todos los que han de luchar en la palestra, guardan en todo una exacta continencia, y no es sino para alcanzar una corona perecedera; al paso que nosotros la esperamos eterna.", "reference": "1 Corintios 9,25", "source": "https://fidesviva.org/es/biblia/1-corintios/9#v25"},
+      en: {"quote": "And every one that striveth for the mastery, refraineth himself from all things: and they indeed that they may receive a corruptible crown; but we an incorruptible one.", "reference": "1 Corinthians 9:25", "source": "https://ebible.org/engDRA/1CO09.htm#V25"},
+      de: {"quote": "Jeder aber, der im Kampfspiele ringt, enthält sich von allem, und zwar jene, um eine vergängliche Krone zu empfangen, wir aber eine unvergängliche.", "reference": "1 Korinther 9,25", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "LUK.16.10", reflection: 5, translations: {
+      es: {"quote": "Quien es fiel en lo poco, también lo es en lo mucho; y quien es injusto en lo poco, también lo es en lo mucho.", "reference": "Lucas 16,10", "source": "https://fidesviva.org/es/biblia/lucas/16#v10"},
+      en: {"quote": "He that is faithful in that which is least, is faithful also in that which is greater: and he that is unjust in that which is little, is unjust also in that which is greater.", "reference": "Luke 16:10", "source": "https://ebible.org/engDRA/LUK16.htm#V10"},
+      de: {"quote": "Wer im Geringsten treu ist, ist auch im Größern getreu; und wer im Geringen ungerecht ist, ist auch im Größern ungerecht.", "reference": "Lukas 16,10", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ROM.12.12", reflection: 6, translations: {
+      es: {"quote": "alegraos con la esperanza del premio: sed sufridos en la tribulación: en la oración continuos:", "reference": "Romanos 12,12", "source": "https://fidesviva.org/es/biblia/romanos/12#v12"},
+      en: {"quote": "Rejoicing in hope. Patient in tribulation. Instant in prayer.", "reference": "Romans 12:12", "source": "https://ebible.org/engDRA/ROM12.htm#V12"},
+      de: {"quote": "Seid fröhlich in der Hoffnung; seid geduldig in der Trübsal, beharrlich im Gebete.", "reference": "Römer 12,12", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JHN.14.27", reflection: 7, translations: {
+      es: {"quote": "La paz os dejo, la paz mía os doy: no os la doy yo, como la da el mundo. No se turbe vuestro corazón, ni se acobarde.", "reference": "Juan 14,27", "source": "https://fidesviva.org/es/biblia/juan/14#v27"},
+      en: {"quote": "Peace I leave with you, my peace I give unto you: not as the world giveth, do I give unto you. Let not your heart be troubled, nor let it be afraid.", "reference": "John 14:27", "source": "https://ebible.org/engDRA/JHN14.htm#V27"},
+      de: {"quote": "Frieden hinterlasse ich euch, meinen Frieden gebe ich euch; nicht wie die Welt gibt, gebe ich euch. Euer Herz beunruhige sich nicht, und zage nicht!", "reference": "Johannes 14,27", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JAS.1.22", reflection: 8, translations: {
+      es: {"quote": "Pero habéis de ponerla en práctica, y no solo escucharla, engañándoos lastimosamente a vosotros mismos.", "reference": "Santiago 1,22", "source": "https://fidesviva.org/es/biblia/santiago/1#v22"},
+      en: {"quote": "But be ye doers of the word, and not hearers only, deceiving your own selves.", "reference": "James 1:22", "source": "https://ebible.org/engDRA/JAS01.htm#V22"},
+      de: {"quote": "Seid aber Vollbringer des Wortes, und nicht allein Hörer, indem ihr euch selbst betrügt.", "reference": "Jakobus 1,22", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "EPH.4.2", reflection: 9, translations: {
+      es: {"quote": "con toda humildad, y mansedumbre, con paciencia, soportándoos unos a otros con caridad,", "reference": "Efesios 4,2", "source": "https://fidesviva.org/es/biblia/efesios/4#v2"},
+      en: {"quote": "With all humility and mildness, with patience, supporting one another in charity.", "reference": "Ephesians 4:2", "source": "https://ebible.org/engDRA/EPH04.htm#V2"},
+      de: {"quote": "mit aller Demut und Sanftmut, mit Geduld, einander in Liebe ertragend,", "reference": "Epheser 4,2", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1TH.5.17", reflection: 10, translations: {
+      es: {"quote": "Orad sin intermisión.", "reference": "1 Tesalonicenses 5,17", "source": "https://fidesviva.org/es/biblia/1-tesalonicenses/5#v17"},
+      en: {"quote": "Pray without ceasing.", "reference": "1 Thessalonians 5:17", "source": "https://ebible.org/engDRA/1TH05.htm#V17"},
+      de: {"quote": "Betet ohne Unterlass!", "reference": "1 Thessalonicher 5,17", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.5.16", reflection: 11, translations: {
+      es: {"quote": "Brille así vuestra luz ante los hombres, de manera que vean vuestras buenas obras, y glorifiquen a vuestro Padre que está en los cielos.", "reference": "Mateo 5,16", "source": "https://fidesviva.org/es/biblia/mateo/5#v16"},
+      en: {"quote": "So let your light shine before men, that they may see your good works, and glorify your Father who is in heaven.", "reference": "Matthew 5:16", "source": "https://ebible.org/engDRA/MAT05.htm#V16"},
+      de: {"quote": "So leuchte euer Licht vor den Menschen, auf dass sie eure guten Werke sehen, und euren Vater preisen, der im Himmel ist.", "reference": "Matthäus 5,16", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ROM.12.2", reflection: 12, translations: {
+      es: {"quote": "Y no queráis conformaros con este siglo, antes bien trasformaos con la renovación de vuestro espíritu, a fin de acertar qué es lo bueno, y lo más agradable, y lo perfecto que Dios quiere de vosotros.", "reference": "Romanos 12,2", "source": "https://fidesviva.org/es/biblia/romanos/12#v2"},
+      en: {"quote": "And be not conformed to this world; but be reformed in the newness of your mind, that you may prove what is the good, and the acceptable, and the perfect will of God.", "reference": "Romans 12:2", "source": "https://ebible.org/engDRA/ROM12.htm#V2"},
+      de: {"quote": "Und werdet dieser Welt nicht gleichförmig, sondern wandelt euch um durch die Erneuerung eures Geistes, damit ihr prüfet, was der Wille Gottes, was gut, wohlgefällig und vollkommen sei.", "reference": "Römer 12,2", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JHN.15.4", reflection: 13, translations: {
+      es: {"quote": "Permaneced en mí; que yo permaneceré en vosotros. Al modo que el sarmiento no puede de suyo producir fruto, si no está unido con la vid, así tampoco vosotros si no estáis unidos conmigo.", "reference": "Juan 15,4", "source": "https://fidesviva.org/es/biblia/juan/15#v4"},
+      en: {"quote": "Abide in me, and I in you. As the branch cannot bear fruit of itself, unless it abide in the vine, so neither can you, unless you abide in me.", "reference": "John 15:4", "source": "https://ebible.org/engDRA/JHN15.htm#V4"},
+      de: {"quote": "Bleibet in mir, und ich in euch. Gleichwie die Rebe keine Frucht bringen kann aus sich selbst, wenn sie nicht am Weinstocke bleibt, so auch ihr nicht, wenn ihr nicht in mir bleibet.", "reference": "Johannes 15,4", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "HEB.10.24", reflection: 14, translations: {
+      es: {"quote": "y pongamos los ojos los unos en los otros para incentivo de caridad y de buenas obras:", "reference": "Hebreos 10,24", "source": "https://fidesviva.org/es/biblia/hebreos/10#v24"},
+      en: {"quote": "And let us consider one another, to provoke unto charity and to good works:", "reference": "Hebrews 10:24", "source": "https://ebible.org/engDRA/HEB10.htm#V24"},
+      de: {"quote": "und lasset uns aufeinander Acht haben, um uns anzueifern zur Liebe und zu guten Werken,", "reference": "Hebräer 10,24", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JAS.1.19", reflection: 15, translations: {
+      es: {"quote": "Bien lo sabéis vosotros, hermanos míos muy queridos. Y así sea todo hombre pronto para escuchar; pero detenido en hablar, y refrenado en la ira.", "reference": "Santiago 1,19", "source": "https://fidesviva.org/es/biblia/santiago/1#v19"},
+      en: {"quote": "You know, my dearest brethren. And let every man be swift to hear, but slow to speak, and slow to anger.", "reference": "James 1:19", "source": "https://ebible.org/engDRA/JAS01.htm#V19"},
+      de: {"quote": "Ihr wisset es, meine geliebten Brüder! Es sei aber jeder Mensch schnell zum Hören, langsam aber zum Reden, und langsam zum Zürnen.", "reference": "Jakobus 1,19", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ECC.3.1", reflection: 16, translations: {
+      es: {"quote": "Todas las cosas tienen su tiempo, y todo lo que hay debajo del cielo pasa en el término que se le ha prescrito.", "reference": "Eclesiastés 3,1", "source": "https://iterfidei.com/es/biblia/eclesiastes/3#v1"},
+      en: {"quote": "All things have their season, and in their times all things pass under heaven.", "reference": "Ecclesiastes 3:1", "source": "https://ebible.org/engDRA/ECC03.htm#V1"},
+      de: {"quote": "Alles hat seine Zeit, alles unter dem Himmel geht vorüber nach seiner Zeit.", "reference": "Kohelet 3,1", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.6.21", reflection: 17, translations: {
+      es: {"quote": "Porque donde está tu tesoro, allí está también tu corazón.", "reference": "Mateo 6,21", "source": "https://fidesviva.org/es/biblia/mateo/6#v21"},
+      en: {"quote": "For where thy treasure is, there is thy heart also.", "reference": "Matthew 6:21", "source": "https://ebible.org/engDRA/MAT06.htm#V21"},
+      de: {"quote": "Denn wo dein Schatz ist, da ist auch dein Herz.", "reference": "Matthäus 6,21", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "2CO.12.9", reflection: 18, translations: {
+      es: {"quote": "y respondiome: Bástate mi gracia, porque el poder mío brilla y consigue su fin por medio de la flaqueza. Así que, con gusto me gloriaré de mis flaquezas o enfermedades, para que haga morada en mí el poder de Cristo.", "reference": "2 Corintios 12,9", "source": "https://fidesviva.org/es/biblia/2-corintios/12#v9"},
+      en: {"quote": "And he said to me: My grace is sufficient for thee; for power is made perfect in infirmity. Gladly therefore will I glory in my infirmities, that the power of Christ may dwell in me.", "reference": "2 Corinthians 12:9", "source": "https://ebible.org/engDRA/2CO12.htm#V9"},
+      de: {"quote": "er aber sprach zu mir: Es genügt dir meine Gnade; denn die Kraft kommt in der Schwachheit zur Vollendung. Gerne will ich mich darum meiner Schwachheiten rühmen, damit in mir die Kraft Christi wohne.", "reference": "2 Korinther 12,9", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1CO.10.31", reflection: 19, translations: {
+      es: {"quote": "Pero en fin, ora comáis, ora bebáis, o hagáis cualquiera otra cosa, hacedlo todo a gloria de Dios.", "reference": "1 Corintios 10,31", "source": "https://fidesviva.org/es/biblia/1-corintios/10#v31"},
+      en: {"quote": "Therefore, whether you eat or drink, or whatsoever else you do, do all to the glory of God.", "reference": "1 Corinthians 10:31", "source": "https://ebible.org/engDRA/1CO10.htm#V31"},
+      de: {"quote": "Ihr möget also essen, oder trinken, oder etwas anderes tun, tuet alles zur Ehre Gottes.", "reference": "1 Korinther 10,31", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PRO.16.3", reflection: 20, translations: {
+      es: {"quote": "Dirige hacia el Señor tus obras; y tendrán buen éxito tus designios.", "reference": "Proverbios 16,3", "source": "https://iterfidei.com/es/biblia/proverbios/16#v3"},
+      en: {"quote": "Lay open thy works to the Lord: and thy thoughts shall be directed.", "reference": "Proverbs 16:3", "source": "https://ebible.org/engDRA/PRO16.htm#V3"},
+      de: {"quote": "Offenbare dem Herrn dein Tun, so wird dein Vorhaben gelingen.", "reference": "Sprüche 16,3", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JHN.13.34", reflection: 21, translations: {
+      es: {"quote": "Entre tanto un nuevo mandamiento os doy, y es, que os améis unos a otros; y que del modo que yo os he amado a vosotros, así también os améis recíprocamente.", "reference": "Juan 13,34", "source": "https://fidesviva.org/es/biblia/juan/13#v34"},
+      en: {"quote": "A new commandment I give unto you: That you love one another, as I have loved you, that you also love one another.", "reference": "John 13:34", "source": "https://ebible.org/engDRA/JHN13.htm#V34"},
+      de: {"quote": "Ein neues Gebot gebe ich euch, dass ihr einander liebet, wie ich euch geliebet habe, so sollt auch ihr einander lieben.", "reference": "Johannes 13,34", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.5.9", reflection: 22, translations: {
+      es: {"quote": "Bienaventurados los pacíficos; porque ellos serán llamados hijos de Dios.", "reference": "Mateo 5,9", "source": "https://fidesviva.org/es/biblia/mateo/5#v9"},
+      en: {"quote": "Blessed are the peacemakers: for they shall be called children of God.", "reference": "Matthew 5:9", "source": "https://ebible.org/engDRA/MAT05.htm#V9"},
+      de: {"quote": "Selig die Friedfertigen, denn sie werden Kinder Gottes genannt werden!", "reference": "Matthäus 5,9", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PRO.3.5", reflection: 23, translations: {
+      es: {"quote": "Confía en el Señor con todo tu corazón, y no te apoyes en tu prudencia.", "reference": "Proverbios 3,5", "source": "https://iterfidei.com/es/biblia/proverbios/3#v5"},
+      en: {"quote": "Have confidence in the Lord with all thy heart, and lean not upon thy own prudence.", "reference": "Proverbs 3:5", "source": "https://ebible.org/engDRA/PRO03.htm#V5"},
+      de: {"quote": "Vertraue auf den Herrn von ganzem Herzen und verlass dich nicht auf deine Klugheit.", "reference": "Sprüche 3,5", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "2TI.4.7", reflection: 24, translations: {
+      es: {"quote": "Combatido he con valor, he concluido la carrera, he guardado la fe.", "reference": "2 Timoteo 4,7", "source": "https://fidesviva.org/es/biblia/2-timoteo/4#v7"},
+      en: {"quote": "I have fought a good fight, I have finished my course, I have kept the faith.", "reference": "2 Timothy 4:7", "source": "https://ebible.org/engDRA/2TI04.htm#V7"},
+      de: {"quote": "Ich habe den guten Kampf gekämpft, den Lauf vollendet, den Glauben bewahrt.", "reference": "2 Timotheus 4,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.6.6", reflection: 25, translations: {
+      es: {"quote": "Tú, al contrario, cuando hubieres de orar, entra en tu aposento, y cerrada la puerta, ora en secreto a tu Padre; y tu Padre, que ve lo más secreto, te premiará en público.", "reference": "Mateo 6,6", "source": "https://fidesviva.org/es/biblia/mateo/6#v6"},
+      en: {"quote": "But thou when thou shalt pray, enter into thy chamber, and having shut the door, pray to thy Father in secret: and thy Father who seeth in secret will repay thee.", "reference": "Matthew 6:6", "source": "https://ebible.org/engDRA/MAT06.htm#V6"},
+      de: {"quote": "Du aber, wenn du betest, geh in deine Kammer, schließ die Türe, und bete zu deinem Vater im Verborgenen; und dein Vater, der in das Verborgene sieht, wird es dir vergelten.", "reference": "Matthäus 6,6", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JAS.1.5", reflection: 26, translations: {
+      es: {"quote": "Mas si alguno de vosotros tiene falta de sabiduría, pídasela a Dios, que a todos da copiosamente, y no zahiere a nadie; y le será concedida.", "reference": "Santiago 1,5", "source": "https://fidesviva.org/es/biblia/santiago/1#v5"},
+      en: {"quote": "But if any of you want wisdom, let him ask of God, who giveth to all men abundantly, and upbraideth not; and it shall be given him.", "reference": "James 1:5", "source": "https://ebible.org/engDRA/JAS01.htm#V5"},
+      de: {"quote": "Wenn es aber einem von euch an Weisheit gebricht, so bitte er Gott, welcher allen reichlich gibt, und es nicht vorrückt; und sie wird ihm gegeben werden.", "reference": "Jakobus 1,5", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "COL.3.13", reflection: 27, translations: {
+      es: {"quote": "sufriéndoos los unos a los otros, y perdonándoos mútuamente, si alguno tiene queja contra otro: así como el Señor os ha perdonado, así lo habéis de hacer también vosotros.", "reference": "Colosenses 3,13", "source": "https://fidesviva.org/es/biblia/colosenses/3#v13"},
+      en: {"quote": "Bearing with one another, and forgiving one another, if any have a complaint against another: even as the Lord hath forgiven you, so do you also.", "reference": "Colossians 3:13", "source": "https://ebible.org/engDRA/COL03.htm#V13"},
+      de: {"quote": "indem ihr einander ertraget und einander verzeihet, wenn jemand wider den andern eine Klage hat; so wie der Herr euch vergeben hat, also auch ihr!", "reference": "Kolosser 3,13", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PHP.4.11", reflection: 28, translations: {
+      es: {"quote": "No lo digo por razón de mi indigencia, pues he aprendido a contentarme con lo que tengo.", "reference": "Filipenses 4,11", "source": "https://fidesviva.org/es/biblia/filipenses/4#v11"},
+      en: {"quote": "I speak not as it were for want. For I have learned, in whatsoever state I am, to be content therewith.", "reference": "Philippians 4:11", "source": "https://ebible.org/engDRA/PHP04.htm#V11"},
+      de: {"quote": "Nicht als ob ich dies des Mangels wegen sagte; denn ich habe gelernt, mich mit dem, was ich habe, zu begnügen.", "reference": "Philipper 4,11", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "SIR.2.6", reflection: 29, translations: {
+      es: {"quote": "Confía en Dios, y él te sacará á salvo; y endereza tu camino, y espera en él: conserva su temor, hasta el fin de tus días.", "reference": "Eclesiástico 2,6", "source": "https://iterfidei.com/es/biblia/eclesiastico/2#v6"},
+      en: {"quote": "Believe God, and he will recover thee: and direct thy way, and trust in him. Keep his fear, and grow old therein.", "reference": "Sirach 2:6", "source": "https://ebible.org/engDRA/SIR02.htm#V6"},
+      de: {"quote": "Vertraue auf Gott, so wird er sich deiner annehmen; gehe den rechten Weg und hoffe auf ihn; halte fest an seiner Furcht und werde in ihr alt.", "reference": "Jesus Sirach 2,6", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "HEB.12.1", reflection: 0, translations: {
+      es: {"quote": "Ya que estamos pues rodeados de una tan grande nube de testigos, descargándonos de todo peso, y de los lazos del pecado que nos tiene ligados, corramos con aguante al término del combate, a la meta o hito que nos es propuesto;", "reference": "Hebreos 12,1", "source": "https://fidesviva.org/es/biblia/hebreos/12#v1"},
+      en: {"quote": "And therefore we also having so great a cloud of witnesses over our head, laying aside every weight and sin which surrounds us, let us run by patience to the fight proposed to us:", "reference": "Hebrews 12:1", "source": "https://ebible.org/engDRA/HEB12.htm#V1"},
+      de: {"quote": "Daher lasset denn auch uns, da wir eine solche Wolke von Zeugen vor uns haben, alle Beschwerung und die uns anhaftende Sünde abwerfen, und mit Ausdauer den uns obliegenden Wettkampf laufen;", "reference": "Hebräer 12,1", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MRK.6.31", reflection: 1, translations: {
+      es: {"quote": "Y él les dijo: Venid a retiraros conmigo en un lugar solitario, y reposaréis un poquito. Porque eran tantos los yentes y vinientes, que ni aun tiempo de comer les dejaban.", "reference": "Marcos 6,31", "source": "https://fidesviva.org/es/biblia/marcos/6#v31"},
+      en: {"quote": "And he said to them: Come apart into a desert place, and rest a little. For there were many coming and going: and they had not so much as time to eat.", "reference": "Mark 6:31", "source": "https://ebible.org/engDRA/MRK06.htm#V31"},
+      de: {"quote": "Er aber sprach zu ihnen: Kommet abseits an einen einsamen Ort, und ruhet ein wenig aus. Denn derer, die ab- und zugingen, waren viele, und sie hatten nicht einmal Zeit zu essen.", "reference": "Markus 6,31", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "EPH.5.20", reflection: 2, translations: {
+      es: {"quote": "dando siempre gracias por todo a Dios Padre, en el nombre de nuestro Señor Jesucristo,", "reference": "Efesios 5,20", "source": "https://fidesviva.org/es/biblia/efesios/5#v20"},
+      en: {"quote": "Giving thanks always for all things, in the name of our Lord Jesus Christ, to God and the Father:", "reference": "Ephesians 5:20", "source": "https://ebible.org/engDRA/EPH05.htm#V20"},
+      de: {"quote": "immerdar danksagend für alles im Namen unsers Herrn Jesu Christi, Gott und dem Vater!", "reference": "Epheser 5,20", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PHP.4.6", reflection: 3, translations: {
+      es: {"quote": "No os inquietéis por la solicitud de cosa alguna; mas en todo presentad a Dios vuestras peticiones por medio de la oración y de las plegarias, acompañadas de hacimiento de gracias.", "reference": "Filipenses 4,6", "source": "https://fidesviva.org/es/biblia/filipenses/4#v6"},
+      en: {"quote": "Be nothing solicitous; but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God.", "reference": "Philippians 4:6", "source": "https://ebible.org/engDRA/PHP04.htm#V6"},
+      de: {"quote": "Um nichts seid in Sorgen, sondern in allen Dingen mögen durch das Gebet und das Flehen nebst Danksagung eure Anliegen vor Gott kundwerden.", "reference": "Philipper 4,6", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "GAL.5.23", reflection: 4, translations: {
+      es: {"quote": "mansedumbre, fe o fidelidad, modestia, continencia, castidad. Para los que viven de esta suerte, no hay Ley que sea contra ellos.", "reference": "Gálatas 5,23", "source": "https://fidesviva.org/es/biblia/galatas/5#v23"},
+      en: {"quote": "Mildness, faith, modesty, continency, chastity. Against such there is no law.", "reference": "Galatians 5:23", "source": "https://ebible.org/engDRA/GAL05.htm#V23"},
+      de: {"quote": "Sanftmut, Treue, Bescheidenheit, Enthaltsamkeit, Keuschheit; gegen dergleichen ist das Gesetz nicht.", "reference": "Galater 5,23", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "COL.3.23", reflection: 5, translations: {
+      es: {"quote": "Todo lo que hagáis, hacedlo de buena gana, como quien sirve a Dios, y no a hombres;", "reference": "Colosenses 3,23", "source": "https://fidesviva.org/es/biblia/colosenses/3#v23"},
+      en: {"quote": "Whatsoever you do, do it from the heart, as to the Lord, and not to men:", "reference": "Colossians 3:23", "source": "https://ebible.org/engDRA/COL03.htm#V23"},
+      de: {"quote": "Was ihr immer tun möget, das tuet von Herzen, als für den Herrn und nicht für die Menschen;", "reference": "Kolosser 3,23", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PHP.4.13", reflection: 6, translations: {
+      es: {"quote": "todo lo puedo en aquel que me conforta, esto es, en Cristo.", "reference": "Filipenses 4,13", "source": "https://fidesviva.org/es/biblia/filipenses/4#v13"},
+      en: {"quote": "I can do all these things in him who strengtheneth me.", "reference": "Philippians 4:13", "source": "https://ebible.org/engDRA/PHP04.htm#V13"},
+      de: {"quote": "Alles vermag ich in dem, der mich stark macht.", "reference": "Philipper 4,13", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PHP.4.7", reflection: 7, translations: {
+      es: {"quote": "Y la paz de Dios, que sobrepuja a todo entendimiento, sea la guardia de vuestros corazones, y de vuestros sentimientos, en Jesucristo.", "reference": "Filipenses 4,7", "source": "https://fidesviva.org/es/biblia/filipenses/4#v7"},
+      en: {"quote": "And the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus.", "reference": "Philippians 4:7", "source": "https://ebible.org/engDRA/PHP04.htm#V7"},
+      de: {"quote": "Und der Friede Gottes, der allen Begriff übersteigt, bewahre eure Herzen und eure Gedanken in Christus Jesus.", "reference": "Philipper 4,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.7.24", reflection: 8, translations: {
+      es: {"quote": "Por tanto, cualquiera que escucha estas instrucciones, y las practica, será semejante a un hombre cuerdo que fundó su casa sobre piedra;", "reference": "Mateo 7,24", "source": "https://fidesviva.org/es/biblia/mateo/7#v24"},
+      en: {"quote": "Every one therefore that heareth these my words, and doth them, shall be likened to a wise man that built his house upon a rock,", "reference": "Matthew 7:24", "source": "https://ebible.org/engDRA/MAT07.htm#V24"},
+      de: {"quote": "Jeder also, der diese meine Worte hört, und sie tut, ist mit einem weisen Manne zu vergleichen, der sein Haus auf einen Felsen gebaut hat.", "reference": "Matthäus 7,24", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "COL.3.12", reflection: 9, translations: {
+      es: {"quote": "Revestíos pues, como escogidos que sois de Dios, santos y amados, revestíos de entrañas de compasión, de benignidad, de humildad, de modestia, de paciencia;", "reference": "Colosenses 3,12", "source": "https://fidesviva.org/es/biblia/colosenses/3#v12"},
+      en: {"quote": "Put ye on therefore, as the elect of God, holy, and beloved, the bowels of mercy, benignity, humility, modesty, patience:", "reference": "Colossians 3:12", "source": "https://ebible.org/engDRA/COL03.htm#V12"},
+      de: {"quote": "Ziehet also an als Auserwählte Gottes, Heilige und Geliebte, herzliches Erbarmen, Güte, Demut, Sanftmut, Langmut;", "reference": "Kolosser 3,12", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "LUK.18.1", reflection: 10, translations: {
+      es: {"quote": "Propúsoles también esta parábola, para hacer ver que conviene orar perseverantemente y no desfallecer,", "reference": "Lucas 18,1", "source": "https://fidesviva.org/es/biblia/lucas/18#v1"},
+      en: {"quote": "And he spoke also a parable to them, that we ought always to pray, and not to faint,", "reference": "Luke 18:1", "source": "https://ebible.org/engDRA/LUK18.htm#V1"},
+      de: {"quote": "Er sagte ihnen aber auch ein Gleichnis darüber, dass man allezeit beten, und nicht nachlassen müsse,", "reference": "Lukas 18,1", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "GAL.6.10", reflection: 11, translations: {
+      es: {"quote": "Así que, mientras tenemos tiempo, hagamos bien a todos, y mayormente a aquellos que son, mediante la fe, de la misma familia del Señor que nosotros.", "reference": "Gálatas 6,10", "source": "https://fidesviva.org/es/biblia/galatas/6#v10"},
+      en: {"quote": "Therefore, whilst we have time, let us work good to all men, but especially to those who are of the household of the faith.", "reference": "Galatians 6:10", "source": "https://ebible.org/engDRA/GAL06.htm#V10"},
+      de: {"quote": "Darum, so lange wir Zeit haben, lasset uns Gutes tun an allen, besonders aber an den Glaubensgenossen.", "reference": "Galater 6,10", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PHP.4.8", reflection: 12, translations: {
+      es: {"quote": "Por lo demás, hermanos míos, todo lo que es conforme a verdad, todo lo que respira pureza, todo lo justo, todo lo que es santo o santifica, todo lo que os haga amables, todo lo que sirve al buen nombre, toda virtud, toda disciplina loable, esto sea vuestro estudio.", "reference": "Filipenses 4,8", "source": "https://fidesviva.org/es/biblia/filipenses/4#v8"},
+      en: {"quote": "For the rest, brethren, whatsoever things are true, whatsoever modest, whatsoever just, whatsoever holy, whatsoever lovely, whatsoever of good fame, if there be any virtue, if any praise of discipline, think on these things.", "reference": "Philippians 4:8", "source": "https://ebible.org/engDRA/PHP04.htm#V8"},
+      de: {"quote": "Im übrigen, Brüder! was immer wahr ist, was ehrbar, was gerecht, was heilig, was liebenswürdig, was rühmlich, wenn etwas eine Tugend, wenn etwas eine löbliche Zucht ist, darauf seid bedacht.", "reference": "Philipper 4,8", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JHN.15.5", reflection: 13, translations: {
+      es: {"quote": "Yo soy la vid, vosotros los sarmientos: quien está unido pues conmigo, y yo con él, ese da mucho fruto; porque sin mí nada podéis hacer.", "reference": "Juan 15,5", "source": "https://fidesviva.org/es/biblia/juan/15#v5"},
+      en: {"quote": "I am the vine: you the branches: he that abideth in me, and I in him, the same beareth much fruit: for without me you can do nothing.", "reference": "John 15:5", "source": "https://ebible.org/engDRA/JHN15.htm#V5"},
+      de: {"quote": "Ich bin der Weinstock, ihr seid die Reben. Wer in mir bleibet, und ich in ihm, der bringt viele Frucht; denn ohne mich könnet ihr nichts tun.", "reference": "Johannes 15,5", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1TH.5.11", reflection: 14, translations: {
+      es: {"quote": "Por lo cual consolaos mútuamente, y edificaos los unos a los otros, como ya lo hacéis.", "reference": "1 Tesalonicenses 5,11", "source": "https://fidesviva.org/es/biblia/1-tesalonicenses/5#v11"},
+      en: {"quote": "For which cause comfort one another; and edify one another, as you also do.", "reference": "1 Thessalonians 5:11", "source": "https://ebible.org/engDRA/1TH05.htm#V11"},
+      de: {"quote": "Darum tröstet einander, und erbauet einander, wie ihr ja auch tuet.", "reference": "1 Thessalonicher 5,11", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PRO.15.1", reflection: 15, translations: {
+      es: {"quote": "La respuesta suave y humilde quebranta la ira: las palabras duras excitan el furor.", "reference": "Proverbios 15,1", "source": "https://iterfidei.com/es/biblia/proverbios/15#v1"},
+      en: {"quote": "A mild answer breaketh wrath: but a harsh word stirreth up fury.", "reference": "Proverbs 15:1", "source": "https://ebible.org/engDRA/PRO15.htm#V1"},
+      de: {"quote": "Eine sanfte Antwort bricht den Zorn, harte Rede erweckt Grimm.", "reference": "Sprüche 15,1", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ECC.3.7", reflection: 16, translations: {
+      es: {"quote": "Tiempo de rasgar y tiempo de coser: — tiempo de callar y tiempo de hablar:", "reference": "Eclesiastés 3,7", "source": "https://iterfidei.com/es/biblia/eclesiastes/3#v7"},
+      en: {"quote": "A time to rend, and a time to sew. A time to keep silence, and a time to speak.", "reference": "Ecclesiastes 3:7", "source": "https://ebible.org/engDRA/ECC03.htm#V7"},
+      de: {"quote": "Zerreißen hat seine Zeit und zusammennähen hat seine Zeit; schweigen hat seine Zeit und reden hat seine Zeit.", "reference": "Kohelet 3,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.6.33", reflection: 17, translations: {
+      es: {"quote": "Así que, buscad primero el reino de Dios y su justicia; y todas las demás cosas se os darán por añadidura.", "reference": "Mateo 6,33", "source": "https://fidesviva.org/es/biblia/mateo/6#v33"},
+      en: {"quote": "Seek ye therefore first the kingdom of God, and his justice, and all these things shall be added unto you.", "reference": "Matthew 6:33", "source": "https://ebible.org/engDRA/MAT06.htm#V33"},
+      de: {"quote": "Suchet also zuerst das Reich Gottes und seine Gerechtigkeit; und dieses alles wird euch zugegeben werden.", "reference": "Matthäus 6,33", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "2CO.4.16", reflection: 18, translations: {
+      es: {"quote": "Por lo cual no desmayamos; antes aunque en nosotros el hombre exterior o el cuerpo se vaya desmoronando, el interior o el espíritu se va renovando de día en día.", "reference": "2 Corintios 4,16", "source": "https://fidesviva.org/es/biblia/2-corintios/4#v16"},
+      en: {"quote": "For which cause we faint not; but though our outward man is corrupted, yet the inward man is renewed day by day.", "reference": "2 Corinthians 4:16", "source": "https://ebible.org/engDRA/2CO04.htm#V16"},
+      de: {"quote": "Darum verlieren wir nicht den Mut, sondern wenn auch unser äußerer Mensch aufgerieben wird, so wird doch der innere von Tag zu Tag neu.", "reference": "2 Korinther 4,16", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1TI.4.4", reflection: 19, translations: {
+      es: {"quote": "Porque toda criatura de Dios es buena, y nada se debe desechar de lo que se toma o come con hacimiento de gracias;", "reference": "1 Timoteo 4,4", "source": "https://fidesviva.org/es/biblia/1-timoteo/4#v4"},
+      en: {"quote": "For every creature of God is good, and nothing to be rejected that is received with thanksgiving:", "reference": "1 Timothy 4:4", "source": "https://ebible.org/engDRA/1TI04.htm#V4"},
+      de: {"quote": "Denn alles, was Gott geschaffen hat, ist gut, und nichts ist verwerflich, was mit Danksagung genossen wird;", "reference": "1 Timotheus 4,4", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PRO.16.9", reflection: 20, translations: {
+      es: {"quote": "El corazón del hombre forma sus designios; mas del Señor es el dirigir sus pasos,", "reference": "Proverbios 16,9", "source": "https://iterfidei.com/es/biblia/proverbios/16#v9"},
+      en: {"quote": "The heart of man disposeth his way: but the Lord must direct his steps.", "reference": "Proverbs 16:9", "source": "https://ebible.org/engDRA/PRO16.htm#V9"},
+      de: {"quote": "Des Menschen Herz denkt sich seinen Weg aus, aber der Herr lenkt seine Schritte. (vergl. Vers 1)", "reference": "Sprüche 16,9", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ROM.12.10", reflection: 21, translations: {
+      es: {"quote": "amándoos recíprocamente con ternura y caridad fraternal; procurando anticiparos unos a otros en las señales de honor y de deferencia.", "reference": "Romanos 12,10", "source": "https://fidesviva.org/es/biblia/romanos/12#v10"},
+      en: {"quote": "Loving one another with the charity of brotherhood, with honour preventing one another.", "reference": "Romans 12:10", "source": "https://ebible.org/engDRA/ROM12.htm#V10"},
+      de: {"quote": "Seid einander mit brüderlicher Liebe zugetan, kommet einander mit Ehrerbietung zuvor.", "reference": "Römer 12,10", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ROM.12.18", reflection: 22, translations: {
+      es: {"quote": "Vivid en paz, si ser puede, y cuanto esté de vuestra parte, con todos los hombres:", "reference": "Romanos 12,18", "source": "https://fidesviva.org/es/biblia/romanos/12#v18"},
+      en: {"quote": "If it be possible, as much as is in you, have peace with all men.", "reference": "Romans 12:18", "source": "https://ebible.org/engDRA/ROM12.htm#V18"},
+      de: {"quote": "Wenn es möglich ist, so habet, soviel an euch liegt, mit allen Menschen Frieden.", "reference": "Römer 12,18", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PRO.3.6", reflection: 23, translations: {
+      es: {"quote": "En todas tus empresas tenle presente, y él sea quien dirija todos tus pasos.", "reference": "Proverbios 3,6", "source": "https://iterfidei.com/es/biblia/proverbios/3#v6"},
+      en: {"quote": "In all thy ways think on him, and he will direct thy steps.", "reference": "Proverbs 3:6", "source": "https://ebible.org/engDRA/PRO03.htm#V6"},
+      de: {"quote": "Auf allen deinen Wegen gedenke an ihn, so wird er deine Schritte recht leiten.", "reference": "Sprüche 3,6", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PHP.3.14", reflection: 24, translations: {
+      es: {"quote": "ir corriendo hacia el hito, para ganar el premio a que Dios llama desde lo alto por Jesucristo.", "reference": "Filipenses 3,14", "source": "https://fidesviva.org/es/biblia/filipenses/3#v14"},
+      en: {"quote": "I press towards the mark, to the prize of the supernal vocation of God in Christ Jesus.", "reference": "Philippians 3:14", "source": "https://ebible.org/engDRA/PHP03.htm#V14"},
+      de: {"quote": "eile ich dem vorgesteckten Ziele zu, dem Siegespreise der von oben erhaltenen Berufung Gottes in Christus Jesus.", "reference": "Philipper 3,14", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MRK.1.35", reflection: 25, translations: {
+      es: {"quote": "Por la mañana muy de madrugada salió fuera a un lugar solitario, y hacía allí oración.", "reference": "Marcos 1,35", "source": "https://fidesviva.org/es/biblia/marcos/1#v35"},
+      en: {"quote": "And rising very early, going out, he went into a desert place: and there he prayed.", "reference": "Mark 1:35", "source": "https://ebible.org/engDRA/MRK01.htm#V35"},
+      de: {"quote": "Bei früher Morgendämmerung aber stand er auf, ging hinaus, und begab sich an einen einsamen Ort, und betete allda.", "reference": "Markus 1,35", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PRO.4.7", reflection: 26, translations: {
+      es: {"quote": "El principio de la sabiduría es trabajar por adquirirla. Y así, á costa de cuanto posees, procura adquirir la prudencia;", "reference": "Proverbios 4,7", "source": "https://iterfidei.com/es/biblia/proverbios/4#v7"},
+      en: {"quote": "The beginning of wisdom, get wisdom, and with all thy possession purchase prudence.", "reference": "Proverbs 4:7", "source": "https://ebible.org/engDRA/PRO04.htm#V7"},
+      de: {"quote": "Der Anfang der Weisheit ist: Erwirb Weisheit und um alle deine Habe erwirb dir Klugheit!", "reference": "Sprüche 4,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "EPH.4.32", reflection: 27, translations: {
+      es: {"quote": "Al contrario sed mútuamente afables, compasivos, perdonándoos los unos a los otros, así como también Dios os ha perdonado a vosotros por Jesús-Cristo.", "reference": "Efesios 4,32", "source": "https://fidesviva.org/es/biblia/efesios/4#v32"},
+      en: {"quote": "And be ye kind one to another; merciful, forgiving one another, even as God hath forgiven you in Christ.", "reference": "Ephesians 4:32", "source": "https://ebible.org/engDRA/EPH04.htm#V32"},
+      de: {"quote": "Seid vielmehr gegeneinander gütig, barmherzig, einander vergebend, wie auch Gott in Christus euch vergeben hat.", "reference": "Epheser 4,32", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "HEB.13.5", reflection: 28, translations: {
+      es: {"quote": "Sean las costumbres sin rastro de avaricia, contentándoos con lo presente, pues el mismo Dios dice: No te desampararé, ni abandonaré jamás;", "reference": "Hebreos 13,5", "source": "https://fidesviva.org/es/biblia/hebreos/13#v5"},
+      en: {"quote": "Let your manners be without covetousness, contented with such things as you have; for he hath said: I will not leave thee, neither will I forsake thee.", "reference": "Hebrews 13:5", "source": "https://ebible.org/engDRA/HEB13.htm#V5"},
+      de: {"quote": "Euer Wandel sei ohne Habsucht, indem ihr zufrieden seid mit dem, was ihr habt. Denn er selbst hat gesagt: ich will dich nicht verlassen, und dich nicht aufgeben.", "reference": "Hebräer 13,5", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "WIS.7.7", reflection: 29, translations: {
+      es: {"quote": "Por esto deseé yo la inteligencia, y me fué concedida: é invoqué del Señor el espíritu de sabiduría, y se me dió.", "reference": "Sabiduría 7,7", "source": "https://iterfidei.com/es/biblia/sabiduria/7#v7"},
+      en: {"quote": "Wherefore I wished, and understanding was given me: and I called upon God, and the spirit of wisdom came upon me:", "reference": "Wisdom 7:7", "source": "https://ebible.org/engDRA/WIS07.htm#V7"},
+      de: {"quote": "Darum betete ich und es ward mir Einsicht gegeben, ich rief und der Geist der Weisheit kam über mich.", "reference": "Weisheit 7,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JAS.1.12", reflection: 0, translations: {
+      es: {"quote": "Bienaventurado pues aquel hombre que sufre con paciencia la tentación o tribulación, porque después que fuere así probado, recibirá la corona de vida, que Dios ha prometido a los que le aman.", "reference": "Santiago 1,12", "source": "https://fidesviva.org/es/biblia/santiago/1#v12"},
+      en: {"quote": "Blessed is the man that endureth temptation; for when he hath been proved, he shall receive a crown of life, which God hath promised to them that love him.", "reference": "James 1:12", "source": "https://ebible.org/engDRA/JAS01.htm#V12"},
+      de: {"quote": "Selig der Mann, welcher die Anfechtung besteht! Denn wenn er bewährt erfunden ist, wird er die Krone des Lebens empfangen, welche Gott denen verheißen hat, die ihn lieben.", "reference": "Jakobus 1,12", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.11.29", reflection: 1, translations: {
+      es: {"quote": "Tomad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis el reposo para vuestras almas.", "reference": "Mateo 11,29", "source": "https://fidesviva.org/es/biblia/mateo/11#v29"},
+      en: {"quote": "Take up my yoke upon you, and learn of me, because I am meek, and humble of heart: and you shall find rest to your souls.", "reference": "Matthew 11:29", "source": "https://ebible.org/engDRA/MAT11.htm#V29"},
+      de: {"quote": "Nehmet mein Joch auf euch, und lernet von mir; denn ich bin sanftmütig und demütigen Herzens; so werdet ihr Ruhe finden für eure Seelen.", "reference": "Matthäus 11,29", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "COL.3.15", reflection: 2, translations: {
+      es: {"quote": "y la paz de Cristo triunfe en vuestros corazones, paz divina a la cual fuisteis asimismo llamados para formar todos un solo cuerpo; y sed agradecidos a Dios por este y otros beneficios.", "reference": "Colosenses 3,15", "source": "https://fidesviva.org/es/biblia/colosenses/3#v15"},
+      en: {"quote": "And let the peace of Christ rejoice in your hearts, wherein also you are called in one body: and be ye thankful.", "reference": "Colossians 3:15", "source": "https://ebible.org/engDRA/COL03.htm#V15"},
+      de: {"quote": "Und der Friede Christi herrsche in euren Herzen, zu welchem ihr ja auch berufen seid in einem Leibe; und beweiset euch dankbar!", "reference": "Kolosser 3,15", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1PE.5.7", reflection: 3, translations: {
+      es: {"quote": "descargando en su amoroso seno todas vuestras solicitudes, pues él tiene cuidado de vosotros.", "reference": "1 Pedro 5,7", "source": "https://fidesviva.org/es/biblia/1-pedro/5#v7"},
+      en: {"quote": "Casting all your care upon him, for he hath care of you.", "reference": "1 Peter 5:7", "source": "https://ebible.org/engDRA/1PE05.htm#V7"},
+      de: {"quote": "indem ihr alle eure Sorgen auf ihn werfet; denn er sorgt für euch.", "reference": "1 Petrus 5,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "2TI.1.7", reflection: 4, translations: {
+      es: {"quote": "Porque no nos ha dado Dios a nosotros un espíritu de timidez; sino de fortaleza, y de caridad, y de templanza y prudencia.", "reference": "2 Timoteo 1,7", "source": "https://fidesviva.org/es/biblia/2-timoteo/1#v7"},
+      en: {"quote": "For God hath not given us the spirit of fear: but of power, and of love, and of sobriety.", "reference": "2 Timothy 1:7", "source": "https://ebible.org/engDRA/2TI01.htm#V7"},
+      de: {"quote": "Denn Gott hat uns nicht einen Geist der Verzagtheit, sondern der Stärke und Liebe und Selbstbeherrschung gegeben.", "reference": "2 Timotheus 1,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.25.21", reflection: 5, translations: {
+      es: {"quote": "Respondiole su amo: Muy bien, siervo bueno, siervo diligente y leal; ya que has sido fiel en lo poco, yo te confiaré lo mucho; ven a tomar parte en el gozo de tu señor.", "reference": "Mateo 25,21", "source": "https://fidesviva.org/es/biblia/mateo/25#v21"},
+      en: {"quote": "His lord said to him: Well done, good and faithful servant, because thou hast been faithful over a few things, I will place thee over many things: enter thou into the joy of thy lord.", "reference": "Matthew 25:21", "source": "https://ebible.org/engDRA/MAT25.htm#V21"},
+      de: {"quote": "Da sprach sein Herr zu ihm: Trefflich, du guter und getreuer Knecht! Weil du über weniges getreu gewesen bist, werde ich dich über vieles setzen; gehe ein in die Freude deines Herrn!", "reference": "Matthäus 25,21", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ISA.40.31", reflection: 6, translations: {
+      es: {"quote": "Mas los que tienen puesta en el Señor su esperanza, adquirirán nuevas fuerzas, tomarán alas como de águila, correrán y no se fatigarán, andarán y no desfallecerán.", "reference": "Isaías 40,31", "source": "https://iterfidei.com/es/biblia/isaias/40#v31"},
+      en: {"quote": "But they that hope in the Lord shall renew their strength, they shall take wings as eagles, they shall run and not be weary, they shall walk and not faint.", "reference": "Isaiah 40:31", "source": "https://ebible.org/engDRA/ISA40.htm#V31"},
+      de: {"quote": "die aber auf den Herrn hoffen, erneuern ihre Kraft, heben ihre Schwingen gleich Adlern, laufen und werden nicht müde, schreiten voran und werden nicht matt.", "reference": "Jesaja 40,31", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "ROM.15.13", reflection: 7, translations: {
+      es: {"quote": "El Dios de la esperanza nuestra os colme de toda suerte de gozo, y de paz en vuestra creencia, para que crezca vuestra esperanza siempre más y más, por la virtud del Espíritu santo.", "reference": "Romanos 15,13", "source": "https://fidesviva.org/es/biblia/romanos/15#v13"},
+      en: {"quote": "Now the God of hope fill you with all joy and peace in believing; that you may abound in hope, and in the power of the Holy Ghost.", "reference": "Romans 15:13", "source": "https://ebible.org/engDRA/ROM15.htm#V13"},
+      de: {"quote": "Der Gott der Hoffnung aber erfülle euch mit jeglicher Freude und Frieden im Glauben, auf dass ihr überreich seiet in der Hoffnung und in der Kraft des Heiligen Geistes!", "reference": "Römer 15,13", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "LUK.11.28", reflection: 8, translations: {
+      es: {"quote": "Pero Jesús respondió: Bienaventurados más bien los que escuchan la palabra de Dios, y la ponen en práctica.", "reference": "Lucas 11,28", "source": "https://fidesviva.org/es/biblia/lucas/11#v28"},
+      en: {"quote": "But he said: Yea rather, blessed are they who hear the word of God, and keep it.", "reference": "Luke 11:28", "source": "https://ebible.org/engDRA/LUK11.htm#V28"},
+      de: {"quote": "Er aber sprach: Ja, freilich selig, welche Gottes Wort hören, und es beobachten!", "reference": "Lukas 11,28", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1CO.13.4", reflection: 9, translations: {
+      es: {"quote": "La caridad es sufrida, es dulce, y bienhechora: la caridad no tiene envidia, no obra precipitada ni temerariamente, no se ensoberbece,", "reference": "1 Corintios 13,4", "source": "https://fidesviva.org/es/biblia/1-corintios/13#v4"},
+      en: {"quote": "Charity is patient, is kind: charity envieth not, dealeth not perversely; is not puffed up;", "reference": "1 Corinthians 13:4", "source": "https://ebible.org/engDRA/1CO13.htm#V4"},
+      de: {"quote": "Die Liebe ist langmütig, ist gütig; die Liebe eifert nicht, sie handelt nicht unbescheiden, sie bläht sich nicht auf;", "reference": "1 Korinther 13,4", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "COL.4.2", reflection: 10, translations: {
+      es: {"quote": "Perseverad en la oración, velando en ella y acompañándola con acciones de gracias;", "reference": "Colosenses 4,2", "source": "https://fidesviva.org/es/biblia/colosenses/4#v2"},
+      en: {"quote": "Be instant in prayer; watching in it with thanksgiving:", "reference": "Colossians 4:2", "source": "https://ebible.org/engDRA/COL04.htm#V2"},
+      de: {"quote": "Seid beharrlich im Gebete, und seid wachsam darin mit Danksagung.", "reference": "Kolosser 4,2", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "HEB.13.16", reflection: 11, translations: {
+      es: {"quote": "Entre tanto no echéis en olvido el ejercer la beneficencia, y el repartir con otros vuestros bienes; porque con tales ofrendas se gana la voluntad de Dios.", "reference": "Hebreos 13,16", "source": "https://fidesviva.org/es/biblia/hebreos/13#v16"},
+      en: {"quote": "And do not forget to do good, and to impart; for by such sacrifices God’s favour is obtained.", "reference": "Hebrews 13:16", "source": "https://ebible.org/engDRA/HEB13.htm#V16"},
+      de: {"quote": "Wohlzutun und mitzuteilen aber vergesset nicht; denn an solchen Opfern hat Gott Wohlgefallen.", "reference": "Hebräer 13,16", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "2TI.3.16", reflection: 12, translations: {
+      es: {"quote": "Toda Escritura inspirada de Dios es propia para enseñar, para convencer, para corregir a los pecadores, para dirigir a los buenos, en la justicia o virtud;", "reference": "2 Timoteo 3,16", "source": "https://fidesviva.org/es/biblia/2-timoteo/3#v16"},
+      en: {"quote": "All scripture, inspired of God, is profitable to teach, to reprove, to correct, to instruct in justice,", "reference": "2 Timothy 3:16", "source": "https://ebible.org/engDRA/2TI03.htm#V16"},
+      de: {"quote": "Alle von Gott eingegebene Schrift ist nützlich zur Belehrung, zur Zurechtweisung, zur Besserung, zur Unterweisung in der Gerechtigkeit,", "reference": "2 Timotheus 3,16", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "COL.2.7", reflection: 13, translations: {
+      es: {"quote": "unidos a él como a vuestra raíz, y edificados sobre él como sobre vuestro fundamento, y confirmados en la fe, que se os ha enseñado, creciendo más y más en ella con continuas acciones de gracias.", "reference": "Colosenses 2,7", "source": "https://fidesviva.org/es/biblia/colosenses/2#v7"},
+      en: {"quote": "Rooted and built up in him, and confirmed in the faith, as also you have learned, abounding in him in thanksgiving.", "reference": "Colossians 2:7", "source": "https://ebible.org/engDRA/COL02.htm#V7"},
+      de: {"quote": "festgewurzelt und auferbaut in ihm, und fest im Glauben, so wie ihr gelehrt seid, zunehmend in ihm mit Danksagung.", "reference": "Kolosser 2,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "GAL.6.2", reflection: 14, translations: {
+      es: {"quote": "Comportad las cargas unos de otros, y con eso cumpliréis la ley de Cristo.", "reference": "Gálatas 6,2", "source": "https://fidesviva.org/es/biblia/galatas/6#v2"},
+      en: {"quote": "Bear ye one another’s burdens; and so you shall fulfill the law of Christ.", "reference": "Galatians 6:2", "source": "https://ebible.org/engDRA/GAL06.htm#V2"},
+      de: {"quote": "Traget einer des andern Last, und so werdet ihr das Gesetz Christi erfüllen.", "reference": "Galater 6,2", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "EPH.4.29", reflection: 15, translations: {
+      es: {"quote": "De vuestra boca no salga ningún discurso malo, sino los que sean buenos para edificación de la fe, que den gracia o inspiren piedad a los oyentes.", "reference": "Efesios 4,29", "source": "https://fidesviva.org/es/biblia/efesios/4#v29"},
+      en: {"quote": "Let no evil speech proceed from your mouth; but that which is good, to the edification of faith, that it may administer grace to the hearers.", "reference": "Ephesians 4:29", "source": "https://ebible.org/engDRA/EPH04.htm#V29"},
+      de: {"quote": "Keine böse Rede gehe aus eurem Munde, sondern solche, die tauglich ist zur Erbauung im Glauben, dass sie den Hörern Gnade bringe.", "reference": "Epheser 4,29", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "EPH.5.16", reflection: 16, translations: {
+      es: {"quote": "sino como prudentes; recobrando en cierto modo el tiempo perdido, porque los días de nuestra vida son malos.", "reference": "Efesios 5,16", "source": "https://fidesviva.org/es/biblia/efesios/5#v16"},
+      en: {"quote": "But as wise: redeeming the time, because the days are evil.", "reference": "Ephesians 5:16", "source": "https://ebible.org/engDRA/EPH05.htm#V16"},
+      de: {"quote": "sondern wie Weise, indem ihr die Zeit wohl benützet; denn die Tage sind böse.", "reference": "Epheser 5,16", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "LUK.12.15", reflection: 17, translations: {
+      es: {"quote": "Con esta ocasión les dijo: Estad alerta, y guardaos de toda avaricia; que no depende la vida del hombre de la abundancia de los bienes que él posee.", "reference": "Lucas 12,15", "source": "https://fidesviva.org/es/biblia/lucas/12#v15"},
+      en: {"quote": "And he said to them: Take heed and beware of all covetousness; for a man’s life doth not consist in the abundance of things which he possesseth.", "reference": "Luke 12:15", "source": "https://ebible.org/engDRA/LUK12.htm#V15"},
+      de: {"quote": "Und er sprach zu ihnen: Sehet zu, und hütet euch vor aller Habsucht; denn wenn auch jemand Überfluss hat, so hängt doch sein Leben nicht von seinen Gütern ab.", "reference": "Lukas 12,15", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "HEB.4.16", reflection: 18, translations: {
+      es: {"quote": "Lleguémonos pues confiadamente al trono de la gracia, a fin de alcanzar misericordia, y hallar el auxilio de la gracia para ser socorridos a tiempo oportuno.", "reference": "Hebreos 4,16", "source": "https://fidesviva.org/es/biblia/hebreos/4#v16"},
+      en: {"quote": "Let us go therefore with confidence to the throne of grace: that we may obtain mercy, and find grace in seasonable aid.", "reference": "Hebrews 4:16", "source": "https://ebible.org/engDRA/HEB04.htm#V16"},
+      de: {"quote": "So lasset uns denn mit Zuversicht zu dem Throne der Gnade hinzutreten, damit wir Barmherzigkeit erlangen und Gnade finden zu rechtzeitiger Hilfe.", "reference": "Hebräer 4,16", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.6.11", reflection: 19, translations: {
+      es: {"quote": "El pan nuestro de cada día dánosle hoy.", "reference": "Mateo 6,11", "source": "https://fidesviva.org/es/biblia/mateo/6#v11"},
+      en: {"quote": "Give us this day our supersubstantial bread.", "reference": "Matthew 6:11", "source": "https://ebible.org/engDRA/MAT06.htm#V11"},
+      de: {"quote": "Unser tägliches Brot gib uns heute.", "reference": "Matthäus 6,11", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "LUK.14.28", reflection: 20, translations: {
+      es: {"quote": "Porque ¿quién de vosotros queriendo edificar una torre, no echa primero despacio sus cuentas, para ver si tiene el caudal necesario con que acabarla;", "reference": "Lucas 14,28", "source": "https://fidesviva.org/es/biblia/lucas/14#v28"},
+      en: {"quote": "For which of you having a mind to build a tower, doth not first sit down, and reckon the charges that are necessary, whether he have wherewithal to finish it:", "reference": "Luke 14:28", "source": "https://ebible.org/engDRA/LUK14.htm#V28"},
+      de: {"quote": "Denn wer von euch, der einen Turm bauen will, setzt nicht zuvor hin, und überschlägt die Kosten, die erforderlich sind, ob er auch genug habe zum Ausbau,", "reference": "Lukas 14,28", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1JN.3.18", reflection: 21, translations: {
+      es: {"quote": "Hijitos míos, no amemos solamente de palabra y con la lengua, sino con obras y de veras o sinceramente:", "reference": "1 Juan 3,18", "source": "https://fidesviva.org/es/biblia/1-juan/3#v18"},
+      en: {"quote": "My little children, let us not love in word, nor in tongue, but in deed, and in truth.", "reference": "1 John 3:18", "source": "https://ebible.org/engDRA/1JN03.htm#V18"},
+      de: {"quote": "Meine Kindlein! lasset uns nicht mit Worten noch mit der Zunge lieben, sondern in Tat und Wahrheit.", "reference": "1 Johannes 3,18", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "JAS.3.18", reflection: 22, translations: {
+      es: {"quote": "Y es que los pacíficos, son los que siembran en paz los frutos de la verdadera justicia o santidad.", "reference": "Santiago 3,18", "source": "https://fidesviva.org/es/biblia/santiago/3#v18"},
+      en: {"quote": "And the fruit of justice is sown in peace, to them that make peace.", "reference": "James 3:18", "source": "https://ebible.org/engDRA/JAS03.htm#V18"},
+      de: {"quote": "Die Frucht der Gerechtigkeit aber wird in Frieden gesäet bei denen, welche Frieden üben.", "reference": "Jakobus 3,18", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "2CO.5.7", reflection: 23, translations: {
+      es: {"quote": "(porque caminamos hacia él por la fe, y no le vemos todavía claramente)", "reference": "2 Corintios 5,7", "source": "https://fidesviva.org/es/biblia/2-corintios/5#v7"},
+      en: {"quote": "(For we walk by faith, and not by sight.)", "reference": "2 Corinthians 5:7", "source": "https://ebible.org/engDRA/2CO05.htm#V7"},
+      de: {"quote": "(den im Glauben wandeln wir, und nicht im Schauen.)", "reference": "2 Korinther 5,7", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1CO.9.24", reflection: 24, translations: {
+      es: {"quote": "¿No sabéis que los que corren en el estadio, si bien todos corren, uno solo se lleva el premio? Corred pues, hermanos míos, de tal manera que le ganéis.", "reference": "1 Corintios 9,24", "source": "https://fidesviva.org/es/biblia/1-corintios/9#v24"},
+      en: {"quote": "Know you not that they that run in the race, all run indeed, but one receiveth the prize? So run that you may obtain.", "reference": "1 Corinthians 9:24", "source": "https://ebible.org/engDRA/1CO09.htm#V24"},
+      de: {"quote": "Wisset ihr nicht, dass die, welche in der Rennbahn laufen, zwar alle laufen, aber nur einer erlangt den Preis? Laufet so, dass ihr ihn erlanget!", "reference": "1 Korinther 9,24", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "LUK.5.16", reflection: 25, translations: {
+      es: {"quote": "Mas no por eso dejaba él de retirarse a la soledad, y de hacer allí oración.", "reference": "Lucas 5,16", "source": "https://fidesviva.org/es/biblia/lucas/5#v16"},
+      en: {"quote": "And he retired into the desert, and prayed.", "reference": "Luke 5:16", "source": "https://ebible.org/engDRA/LUK05.htm#V16"},
+      de: {"quote": "Er aber entwich in die Wüste, und betete.", "reference": "Lukas 5,16", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "PRO.19.20", reflection: 26, translations: {
+      es: {"quote": "Escucha el consejo y recibe la corrección, para que seas sabio en tu edad postrera.", "reference": "Proverbios 19,20", "source": "https://iterfidei.com/es/biblia/proverbios/19#v20"},
+      en: {"quote": "Hear counsel, and receive instruction, that thou mayst be wise in thy latter end.", "reference": "Proverbs 19:20", "source": "https://ebible.org/engDRA/PRO19.htm#V20"},
+      de: {"quote": "Höre auf Rat und nimm Zucht an, damit du in Zukunft weise werdest.", "reference": "Sprüche 19,20", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "MAT.6.14", reflection: 27, translations: {
+      es: {"quote": "Porque si perdonáis a los hombres las ofensas que cometen contra vosotros, también vuestro Padre celestial os perdonará vuestros pecados.", "reference": "Mateo 6,14", "source": "https://fidesviva.org/es/biblia/mateo/6#v14"},
+      en: {"quote": "For if you will forgive men their offences, your heavenly Father will forgive you also your offences.", "reference": "Matthew 6:14", "source": "https://ebible.org/engDRA/MAT06.htm#V14"},
+      de: {"quote": "Denn wenn ihr den Menschen vergebet, so wird euch euer himmlischer Vater auch eure Sünden vergeben.", "reference": "Matthäus 6,14", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "1TI.6.6", reflection: 28, translations: {
+      es: {"quote": "Y ciertamente es un gran tesoro la piedad, la cual se contenta con lo que basta para vivir.", "reference": "1 Timoteo 6,6", "source": "https://fidesviva.org/es/biblia/1-timoteo/6#v6"},
+      en: {"quote": "But godliness with contentment is great gain.", "reference": "1 Timothy 6:6", "source": "https://ebible.org/engDRA/1TI06.htm#V6"},
+      de: {"quote": "In der Tat, ein großer Gewinn ist Frömmigkeit, wenn sie mit Genügsamkeit verbunden ist,", "reference": "1 Timotheus 6,6", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+    { id: "SIR.6.37", reflection: 29, translations: {
+      es: {"quote": "Fija tu atención en los preceptos de Dios, y medita continuamente sus mandamientos; y él te dará un corazón firme en el bien, y te cumplirá el deseo de la sabiduría.", "reference": "Eclesiástico 6,37", "source": "https://iterfidei.com/es/biblia/eclesiastico/6#v37"},
+      en: {"quote": "Let thy thoughts be upon the precepts of God, and meditate continually on his commandments: and he will give thee a heart, and the desire of wisdom shall be given thee.", "reference": "Sirach 6:37", "source": "https://ebible.org/engDRA/SIR06.htm#V37"},
+      de: {"quote": "Betrachte allezeit die Gebote des Herrn und beschäftige dich eifrig mit seinen Vorschriften, so wird er dich gelehrig machen und dein Verlangen nach Weisheit wird dir gewährt werden.", "reference": "Jesus Sirach 6,37", "source": "https://vulgata.info/index.php/Kategorie:BIBLIA_SACRA"},
+    } },
+  ]
+};

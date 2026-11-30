@@ -49,6 +49,16 @@ Public Instagram metadata verified on June 13, 2026:
 - Prime Health coaching is presented as educational and habit-based, not medical advice, diagnosis, or treatment.
 - Cookie-free Vercel Web Analytics records page views. The Hobby plan does not support custom events, so program interest is measured through the field stored with each lead.
 
+## Transformation Guide Photography
+
+- Training: [Frank Schrader](https://www.pexels.com/photo/fitness-and-workout-equipment-on-the-floor-11513151/)
+- Nutrition: [Cibele Bergamim](https://www.pexels.com/photo/delicious-grilled-chicken-with-rice-and-vegetables-34472662/)
+- Sleep: [Mateusz Pielech](https://www.pexels.com/photo/cozy-bedroom-lamp-on-nightstand-29252570/)
+- Mindset: [Artem Podrez](https://www.pexels.com/photo/a-person-writing-on-notebook-8518730/)
+- Faith: [Roman Ziomka](https://www.pexels.com/photo/an-opened-bible-lying-on-a-wooden-background-15382617/)
+
+The guide backgrounds are served from `assets/` under the [Pexels License](https://www.pexels.com/license/).
+
 ## Daily Scripture
 
 The home page cycles through 90 passages in `assets/scripture.js` using the calendar date in `Europe/Rome`. The same passage appears in all three languages on a given date. The site serves the quotations locally and links their attributions to the source editions.

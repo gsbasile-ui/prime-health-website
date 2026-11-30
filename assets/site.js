@@ -131,7 +131,7 @@
       button.setAttribute("aria-pressed", String(button.dataset.lang === language));
     });
     const menuToggle = document.querySelector("#menuToggle");
-    if (menuToggle) menuToggle.setAttribute("aria-label", t("nav.open"));
+    if (menuToggle) menuToggle.setAttribute("aria-label", t(menuToggle.getAttribute("aria-expanded") === "true" ? "nav.close" : "nav.open"));
     updateContactLinks();
     renderDailyVerse();
   }
@@ -327,18 +327,56 @@
     const toggle = document.querySelector("#menuToggle");
     const nav = document.querySelector("#mainNav");
     if (toggle && nav) {
-      toggle.addEventListener("click", () => {
-        const open = toggle.getAttribute("aria-expanded") !== "true";
+      function setMenuOpen(open) {
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", t(open ? "nav.close" : "nav.open"));
         nav.classList.toggle("is-open", open);
+      }
+      toggle.addEventListener("click", () => {
+        setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
       });
       nav.addEventListener("click", () => {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+        setMenuOpen(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+        setMenuOpen(false);
+        toggle.focus();
       });
     }
     document.querySelectorAll(".lang-btn").forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
+  }
+
+  function setupGuides() {
+    const guides = document.querySelector(".guide-list");
+    if (!guides) return;
+    const scrollBehavior = () => prefersReducedMotion.matches ? "instant" : "smooth";
+
+    guides.querySelectorAll(".guide").forEach((guide) => {
+      const heading = guide.querySelector("summary");
+      const close = guide.querySelector("[data-guide-close]");
+      close.hidden = false;
+      close.addEventListener("click", () => {
+        guide.open = false;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      });
+      heading.addEventListener("click", () => {
+        if (guide.open) return;
+        requestAnimationFrame(() => {
+          if (guide.open) heading.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+        });
+      });
+    });
+
+    function openLinkedGuide() {
+      const guide = document.getElementById(window.location.hash.slice(1));
+      if (!guide?.matches(".guide-list > .guide")) return;
+      guide.open = true;
+      requestAnimationFrame(() => guide.scrollIntoView({ behavior: "instant", block: "start" }));
+    }
+    window.addEventListener("hashchange", openLinkedGuide);
+    openLinkedGuide();
   }
 
   function observeReveals() {
@@ -463,6 +501,7 @@
   renderDynamicContent();
   setupDailyVerse();
   setupNavigation();
+  setupGuides();
   setupImageMotion();
   setupScrollProgress();
   setupPageTransitions();

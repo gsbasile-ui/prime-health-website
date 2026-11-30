@@ -127,6 +127,9 @@
     document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
       node.placeholder = t(node.dataset.i18nPlaceholder);
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
+      node.alt = t(node.dataset.i18nAlt);
+    });
     document.querySelectorAll(".lang-btn").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.lang === language));
     });
@@ -349,7 +352,12 @@
 
   function setupGuides() {
     const guides = document.querySelector(".guide-list");
-    if (!guides) return;
+    if (!guides) {
+      if (page === "home" && /^#guia-(training|food|sleep|mindset|faith)$/.test(window.location.hash)) {
+        window.location.replace(`/tu-plan/${window.location.hash}`);
+      }
+      return;
+    }
     const scrollBehavior = () => prefersReducedMotion.matches ? "instant" : "smooth";
 
     guides.querySelectorAll(".guide").forEach((guide) => {
@@ -370,12 +378,17 @@
     });
 
     function openLinkedGuide() {
-      const guide = document.getElementById(window.location.hash.slice(1));
-      if (!guide?.matches(".guide-list > .guide")) return;
+      const target = document.getElementById(window.location.hash.slice(1));
+      const guide = target?.closest(".guide-list > .guide");
+      if (!guide) return;
       guide.open = true;
-      requestAnimationFrame(() => guide.scrollIntoView({ behavior: "instant", block: "start" }));
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant", block: "start" }));
     }
     window.addEventListener("hashchange", openLinkedGuide);
+    document.querySelector("#main").addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link?.hash === window.location.hash) openLinkedGuide();
+    });
     openLinkedGuide();
   }
 

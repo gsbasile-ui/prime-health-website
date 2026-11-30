@@ -1,0 +1,48 @@
+.plan-hero { min-height: min(480px, calc(100svh - 126px)); }
+.plan-example { margin-top: 12px; color: var(--muted); }
+.plan-today { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+.plan-today > div { padding-block: 18px; border-top: 1px solid var(--line-strong); }
+.plan-today p { margin-top: 8px; color: var(--muted); }
+
+.plan-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.plan-topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); font-weight: 800; }
+.plan-topics a:hover { background: var(--mint); }
+.plan-topics a:focus-visible, .plan-filters button:focus-visible, .plan-products a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.plan-module { padding-block: 22px; border-top: 1px solid rgba(255,255,255,.28); }
+.guide-intro + .plan-module { margin-top: 24px; }
+.plan-module h3, .plan-routine-title { margin-bottom: 12px; color: var(--white); }
+.plan-module p + p { margin-top: 10px; }
+.plan-module > ul, .plan-module > ol { padding-left: 22px; }
+.plan-module > ul { list-style: disc; }
+.plan-module > ul:not(.plan-products) li + li,
+.plan-module > ol:not(.plan-week-grid) li + li { margin-top: 8px; }
+.plan-sessions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.plan-module > .plan-week-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 12px 0 16px; list-style: none; }
+.plan-week-grid li { padding: 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; background: rgba(12,36,27,.55); }
+.plan-week-grid strong { color: var(--lime); }
+.plan-week-grid p { margin-top: 6px; font-size: 14px; }
+.plan-routine-title + .guide-steps { margin-top: 0; }
+
+.plan-filters { min-inline-size: 0; margin: 18px 0 12px; border: 0; }
+.plan-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 7px; }
+.plan-filters legend { padding: 0 0 7px; color: rgba(255,255,255,.9); font-size: 14px; }
+.plan-filters button { min-height: 44px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.55); border-radius: 6px; background: transparent; color: var(--white); cursor: pointer; font-size: 14px; }
+.plan-filters button[aria-pressed="true"] { border-color: var(--mint); background: var(--mint); color: var(--ink); }
+.plan-module > .plan-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+.plan-products a { display: flex; min-height: 60px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 3px 10px; height: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,.32); border-radius: 6px; background: rgba(12,36,27,.58); overflow-wrap: anywhere; }
+.plan-products a:hover { border-color: var(--lime); background: var(--green); }
+.plan-shop-store { color: var(--lime); font-size: 13px; white-space: nowrap; }
+.plan-food-figure { margin-bottom: 12px; }
+.plan-food-figure img { width: 100%; height: auto; border-radius: 6px; }
+.plan-food-figure figcaption { margin-top: 10px; color: rgba(255,255,255,.9); }
+.guide-body > .daily-verse { grid-template-columns: 1fr; color: var(--ink); }
+
+@media (max-width: 640px) {
+  .plan-today, .plan-sessions, .plan-module > .plan-products { grid-template-columns: 1fr; }
+  .plan-today, .plan-sessions { gap: 0; }
+}
+
+@media (max-width: 420px) {
+  .plan-module > .plan-week-grid { grid-template-columns: 1fr; }
+}

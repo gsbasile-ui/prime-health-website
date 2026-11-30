@@ -187,6 +187,8 @@ h3 { font-size: 22px; }
 .daily-verse figcaption { margin-top: 12px; font-size: 13px; }
 .daily-verse figcaption a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
 .daily-verse [data-verse-reflection] { margin-top: 12px; }
+.sample-plan-callout { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.sample-plan-callout p { color: var(--ink); }
 
 .page-hero { padding: 86px 0 66px; background: var(--green-dark); color: var(--white); }
 .page-hero-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(340px, 0.62fr); gap: 56px; align-items: center; }

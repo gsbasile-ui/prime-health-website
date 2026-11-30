@@ -49,6 +49,13 @@ Public Instagram metadata verified on June 13, 2026:
 - Prime Health coaching is presented as educational and habit-based, not medical advice, diagnosis, or treatment.
 - Cookie-free Vercel Web Analytics records page views. The Hobby plan does not support custom events, so program interest is measured through the field stored with each lead.
 
+## Public Sample Plan
+
+`/tu-plan/` shows an illustrative first month of Transformation with four weeks of training and sleep habits, a filterable Walmart U.S. grocery list, five breakfast combinations, mindset prompts, and the daily Bible verse. The public example uses neutral image and page URLs.
+
+- Training reference: [CDC adult activity guidelines](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html).
+- Sleep reference: [NIH healthy sleep habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits).
+
 ## Transformation Guide Photography
 
 - Training: [Frank Schrader](https://www.pexels.com/photo/fitness-and-workout-equipment-on-the-floor-11513151/)
